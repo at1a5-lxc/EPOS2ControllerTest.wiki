@@ -5,9 +5,7 @@ Maxon的电机是第一次使用，这个是高档货，一个电机加控制器
 
 其中CableStartingSet是关于EPOS控制器的输入接口的标准描述，如果你买回来了电机控制器却没有买配套的接头（比如我拿到手的电机控制器就是没有任何电线接头的），那么你就需要去淘宝上买这些专用接头，这些接头的代号都可以从这个pdf里面找到，如
 ![jj](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/KYkkD*203Ta19UcYE8v3ZrILzKJCcMW*5.dnpCtQovE!/o/dOEAAAAAAAAA&ek=1&kp=1&pt=0&bo=CAGAAAgBgAADACU!&su=1141299521&sce=0-12-12&rf=2-9)
-图片
-图片
-
+![p2](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/G1J*DoaDPX8GqfV8h7ruQsUZbX25jw1XduWKU0Kv*dI!/o/dIsBAAAAAAAA&ek=1&kp=1&pt=0&bo=jwPpAI8D6QADACU!&su=1262785489&sce=0-12-12&rf=2-9)
 
 上面这个就是CAN总线接口，注意关键字 430-25-0400和 43030-xxxx，这两个是接口的代号，在淘宝上找到Molex接口专卖店，然后搜索对应的代号就能够找到所需要买到的接口。
 
@@ -15,7 +13,7 @@ Maxon的电机是第一次使用，这个是高档货，一个电机加控制器
 
 在你开始动手测试电机和控制器之前，最好先把GettingStarted这个pdf先看完，这个比较简短，叙述了一些注意点，其中电源电压注意是11-77v直流电。如果电压过低控制器无法工作。我测试时候的使用的电压是12v。要让电机转起来有一个最小接线要求，就是你需要连接至少那么多数量的电机和控制器的连线，才能够让电机工作。
 
-图片
+![p3](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/2WBt4sKHeF2Ox.7506PDRZWZg2NE3Guboc9J.7RhPtE!/o/dG4AAAAAAAAA&ek=1&kp=1&pt=0&bo=TwJ9AU8CfQEDACU!&su=1146931953&sce=0-12-12&rf=2-9)
 
 如上图所示，你需要连接J1（电源输入），J2（电机输出），J3（霍尔传感器），J4（Encoder），J9（USB）。以上是使用电脑调试的时候的最小连线。
 
@@ -24,7 +22,7 @@ Maxon的电机是第一次使用，这个是高档货，一个电机加控制器
 连线接好之后，安装调试软件EPOS Studio，目前的版本是2.1 。该软件能够进行电机参数设置，查看电机运行时候各种参数，以及测试读写寄存器等等。界面如下。
 
 
-图片
+![p5](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/eOj3yxoYNz0eCWCPEKs1tNHY4yAfq.G1KjHjiwOQzgA!/o/dOEAAAAAAAAA&ek=1&kp=1&pt=0&bo=swSAAlYF1wIDAJY!&su=1135881745&sce=0-12-12&rf=2-9)
 
 
 软件的具体使用方式参看GettingStarted那个pdf，其中有安装以及调参的介绍，这里不赘述。
@@ -34,29 +32,26 @@ Maxon的电机是第一次使用，这个是高档货，一个电机加控制器
 就我个人的理解，这个电机控制器主要是以多个mode的形式进行运行，分别有ProfilePositon Mode,Homing Mode,Position Mode,Velocity Mode,Current Mode.....等等数十种mode，如果想要让电机工作在不同情况下，那么选择不同的mode，我比较喜欢使用Velocity Mode，速度模式，也就是外界给控制器一个速度值，控制器控制电机维持转动到那个值附近，这个速度值可以为正或者负，符号表示旋转方向。速度绝对值的上限是由Max Profile Velocity寄存器控制，设置这个寄存器内部的数值就能够调整速度绝对值上限，该寄存器内的数字是unsigned的。想要调整速度，就需要向Velocity ModeSettingValue寄存器内输入对应的速度值，该寄存器内的数值是signed的，大小为32位。
 
 在电脑上测试速度模式的各种响应，可以在EPOS studio中选择“Tools”中的“Velocity Mode”，然后在操作窗口中进行数值设置和查看。如果电机控制器的接线和电源输入正确，同时控制器也用USB线连接到了电脑上，并且成功安装了驱动（官网下载），那么此时应该能够看到
-
-
-图片
+![p6](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/94IMYLqxtzlnVugX2ns84Cw9pCRSXirGYmOIzhqiMsg!/o/dHEBAAAAAAAA&ek=1&kp=1&pt=0&bo=VwE8AFcBPAADACU!&su=152572625&sce=0-12-12&rf=2-9)
 显示为disabled，同时能够看到电机控制器上的绿色led在一闪一闪的，此时差不多是待机状态。如果此时LEd是红色的，那么说明出现了错误，具体原因查看软件中跳出来的error提示。在速度模式窗口下，点击
-
-图片
+![p7](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/IHV4FJUKHsdalNDer9hefcmbyVqU4.uLz4FOP5nfAZE!/o/dG8BAAAAAAAA&ek=1&kp=1&pt=0&bo=GgE7ABoBOwADACU!&su=199537057&sce=0-12-12&rf=2-9)
 
 ，然后就设置了模式为速度模式。之后再点击disabled，
 
-图片
+![sd](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/fVIIze26VFr2alajJnibc6awvEMKzhhesFx4OrbXODs!/o/dG8BAAAAAAAA&ek=1&kp=1&pt=0&bo=*ABTAPwAUwADACU!&su=160873361&sce=0-12-12&rf=2-9)
 
 会变成enabled，
 
-图片
+![23w](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/TNhTOjHJlhqVEekeK0v6FzyRF8PSadG9jt1yHvMHza0!/o/dHYBAAAAAAAA&ek=1&kp=1&pt=0&bo=EQFMABEBTAADACU!&su=1200371857&sce=0-12-12&rf=2-9)
 
 然后在Setting Value中输入对应的转速
 
-图片
+![sda](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/hH2Nnb5YyCMCJV9myCoPCFCdBidD*fd4W0UyhEVDb00!/o/dHEBAAAAAAAA&ek=1&kp=1&pt=0&bo=GgFEABoBRAADACU!&su=1260658721&sce=0-12-12&rf=2-9)
 
-图片
+![wed](http://r.photo.store.qq.com/psb?/84b71128-9a12-4e40-a858-4077c9707297/Uw4tVUwO3JbtPu4RdGexHZdbxP9fbn0QhbLT9UUe6SA!/o/dOAAAAAAAAAA&ek=1&kp=1&pt=0&bo=9wBMAPcATAADACU!&su=1178330529&sce=0-12-12&rf=2-9)
 同时检查右侧的最大转速设置是否合理，所有确定无误之后点击Apply Setting Value
 
-图片
+
 
 以上差不多是一个最简单的调试过程。
 
